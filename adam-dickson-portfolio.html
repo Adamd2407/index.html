@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Dickson — Writing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ede1;
+  --paper-deep:#ece4d4;
+  --ink:#22201c;
+  --ink-soft:#5a534a;
+  --ink-faint:#8a8175;
+  --accent:#8a3324;        /* oxblood */
+  --accent-deep:#5e2018;
+  --rule:#d3c8b4;
+  --serif:"Newsreader",Georgia,serif;
+  --display:"Fraunces",Georgia,serif;
+  --mono:"Spline Sans Mono",ui-monospace,monospace;
+  --measure:660px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:20px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+/* paper grain + vignette */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255,255,255,.5), transparent 55%),
+    radial-gradient(140% 120% at 50% 120%, rgba(94,32,24,.06), transparent 60%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1}
+
+/* reading progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50;transition:width .1s linear}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:72vh;display:flex;flex-direction:column;justify-content:center;
+  padding:7vh 8vw 5vh;max-width:1200px;margin:0 auto;position:relative;
+}
+.hero .kick{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:2.2rem;opacity:0;
+}
+.hero h1{
+  font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,6.5vw,5.2rem);
+  line-height:.96;letter-spacing:-.02em;font-optical-sizing:auto;
+}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:block;transform:translateY(110%)}
+.hero .sub{
+  font-family:var(--display);font-style:italic;font-weight:400;
+  font-size:clamp(1.4rem,3.4vw,2.4rem);color:var(--accent);margin-top:1.4rem;opacity:0;
+}
+.hero .meta{
+  margin-top:3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);opacity:0;
+}
+.hero .meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px;transition:color .25s}
+.hero .meta a:hover{color:var(--accent)}
+.hero .dot{color:var(--accent)}
+.hero .scroll{
+  position:absolute;bottom:3vh;left:8vw;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);opacity:0;
+}
+@keyframes rise{to{transform:translateY(0)}}
+@keyframes fade{to{opacity:1}}
+.hero.go h1 .line span{animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards}
+.hero.go h1 .line:nth-child(2) span{animation-delay:.08s}
+.hero.go .kick{animation:fade .8s ease .1s forwards}
+.hero.go .sub{animation:fade 1s ease .55s forwards}
+.hero.go .meta{animation:fade 1s ease .75s forwards}
+.hero.go .scroll{animation:fade 1s ease 1s forwards}
+
+/* ---------- LAYOUT ---------- */
+.layout{
+  max-width:1200px;margin:0 auto;padding:0 8vw 8rem;
+  display:grid;grid-template-columns:200px 1fr;gap:5rem;
+}
+nav.index{position:sticky;top:0;align-self:start;height:100vh;padding-top:8vh;}
+nav.index .nav-title{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:1.5rem;
+}
+nav.index ol{list-style:none;counter-reset:nav}
+nav.index li{counter-increment:nav;margin-bottom:.1rem}
+nav.index a{
+  display:block;text-decoration:none;color:var(--ink-soft);font-size:.92rem;line-height:1.35;
+  padding:.45rem 0;border-top:1px solid transparent;transition:color .25s,padding .25s;
+}
+nav.index a::before{
+  content:counter(nav,decimal-leading-zero);font-family:var(--mono);font-size:.62rem;
+  color:var(--accent);margin-right:.7rem;letter-spacing:.05em;
+}
+nav.index a:hover{color:var(--ink)}
+nav.index a.active{color:var(--accent);padding-left:.4rem}
+
+main{min-width:0;max-width:var(--measure);padding-top:3vh}
+
+/* ---------- ABOUT ---------- */
+.about{margin-bottom:7rem}
+.about .label{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.4rem;
+}
+.about p{font-size:1.32rem;line-height:1.65;color:var(--ink)}
+.about .staccato{font-family:var(--display);font-style:italic;color:var(--accent)}
+.about .ln{
+  display:inline-block;margin-top:1.8rem;font-family:var(--mono);font-size:.8rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--accent);padding-bottom:3px;transition:color .25s
+}
+.about .ln:hover{color:var(--accent)}
+
+/* ---------- PIECE ---------- */
+.piece{margin-bottom:7rem;scroll-margin-top:2rem}
+.piece header{margin-bottom:2.2rem}
+.piece .eyebrow{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:.9rem;margin-bottom:1rem;
+}
+.piece .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+.piece h2{
+  font-family:var(--display);font-weight:600;font-size:clamp(2rem,5vw,3rem);
+  line-height:1.05;letter-spacing:-.015em;font-optical-sizing:auto;
+}
+.piece .standfirst{
+  font-family:var(--display);font-style:italic;font-weight:400;color:var(--ink-soft);
+  font-size:1.3rem;margin-top:.8rem;line-height:1.3;
+}
+.piece .byline{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;margin-top:1rem}
+.body p{margin-bottom:1.35rem}
+.body em{font-style:italic}
+.body .lead::first-letter{
+  float:left;font-family:var(--display);font-weight:900;font-size:4.6rem;line-height:.78;
+  padding:.05em .12em 0 0;color:var(--accent);
+}
+.body h3{
+  font-family:var(--display);font-weight:600;font-size:1.5rem;margin:2.6rem 0 1rem;
+  letter-spacing:-.01em;color:var(--ink);
+}
+.body h4{
+  font-family:var(--mono);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin:2.4rem 0 .9rem;
+}
+.body ul,.body ol{margin:0 0 1.35rem 1.4rem}
+.body li{margin-bottom:.55rem;padding-left:.3rem}
+.body ul li::marker{color:var(--accent)}
+.body ol li::marker{font-family:var(--mono);font-size:.85rem;color:var(--accent)}
+.caption{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--ink-faint);text-align:center;margin:.4rem 0 1.6rem;font-style:normal}
+.sig{font-family:var(--display);font-size:1.25rem;margin-top:1.6rem}
+.role{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+
+/* numbered analysis */
+.analysis{counter-reset:an;list-style:none;margin-left:0!important}
+.analysis>li{counter-increment:an;position:relative;padding-left:3.2rem;margin-bottom:1.35rem}
+.analysis>li::before{
+  content:counter(an);position:absolute;left:0;top:.05em;font-family:var(--display);
+  font-weight:900;font-size:1.7rem;color:var(--accent);line-height:1;
+}
+
+/* script lines */
+.script .line{
+  border-left:2px solid var(--rule);padding:.1rem 0 .1rem 1.4rem;margin-bottom:1.3rem;
+  transition:border-color .3s;
+}
+.script .line:hover{border-color:var(--accent)}
+.narrator-tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem}
+
+/* reference block */
+.reference{
+  background:var(--paper-deep);border:1px solid var(--rule);padding:2.6rem 2.8rem;
+  border-radius:2px;position:relative;
+}
+.reference::before{
+  content:"\201C";position:absolute;top:-.3em;left:.3rem;font-family:var(--display);
+  font-size:6rem;color:var(--rule);line-height:1;
+}
+.reference .from{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--ink-faint);line-height:1.7;margin-bottom:1.6rem}
+.reference p{font-size:1.05rem}
+
+/* dividers + reveal */
+.rule{height:1px;background:var(--rule);max-width:var(--measure);margin:0 auto 7rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* footer */
+footer{
+  max-width:1200px;margin:0 auto;padding:5rem 8vw 6rem;border-top:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem;
+}
+footer .big{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,7vw,4rem);letter-spacing:-.02em;line-height:.95}
+footer .right{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-align:right;line-height:2}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+footer a:hover{color:var(--accent)}
+
+@media(max-width:880px){
+  body{font-size:18px}
+  .layout{grid-template-columns:1fr;gap:0;padding:0 7vw 5rem}
+  nav.index{position:static;height:auto;padding-top:0;margin-bottom:4rem;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.6rem 0}
+  nav.index ol{column-count:1}
+  main{padding-top:0;max-width:none}
+  .rule{margin-bottom:5rem}
+  .body .lead::first-letter{font-size:3.6rem}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="kick">Writing Portfolio</div>
+  <h1>
+    <span class="line"><span>Adam</span></span>
+    <span class="line"><span>Dickson</span></span>
+  </h1>
+  <div class="sub">Copywriting · Editing · Communications · Digital Marketing</div>
+  <div class="meta">
+    <span>Ottawa, Canada</span>
+    <span class="dot">/</span>
+    <a href="https://www.linkedin.com/in/adam-dickson-a8a945198/" target="_blank" rel="noopener">linkedin.com/in/adam-dickson</a>
+  </div>
+  <div class="scroll">↓ &nbsp; Scroll to read</div>
+</header>
+
+<div class="layout">
+  <!-- INDEX -->
+  <nav class="index">
+    <div class="nav-title">Contents</div>
+    <ol>
+      <li><a href="#about">About</a></li>
+      <li><a href="#feature">Feature Story</a></li>
+      <li><a href="#brief">Ministerial Brief</a></li>
+      <li><a href="#proposal">Business Proposal</a></li>
+      <li><a href="#script">Video Script</a></li>
+      <li><a href="#brand">Brand Analysis</a></li>
+      <li><a href="#editorial">Editorial Letter</a></li>
+      <li><a href="#reference">Reference</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- ABOUT -->
+    <section class="about reveal" id="about">
+      <div class="label">About</div>
+      <p>Adam has 5+ years of experience in copywriting, editing, SEO optimization, communications, and digital marketing. His approach can be summed up with the simple staccato: <span class="staccato">I listen. I plan. I write.</span> In this lies the heart of good communication of any kind. Active listening, along with an openness to constructive criticism are key to creating clear, consistent, and concise content, which act as the bedrock of any organization.</p>
+      <a class="ln" href="https://www.linkedin.com/in/adam-dickson-a8a945198/" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+    </section>
+    <div class="rule"></div>
+
+    <!-- FEATURE STORY -->
+    <article class="piece reveal" id="feature">
+      <header>
+        <div class="eyebrow">Feature Story</div>
+        <h2>No One's Fault but the System's?</h2>
+        <div class="standfirst">Immigrants and the Canadian food service industry</div>
+      </header>
+      <div class="body">
+        <p class="lead">12-hour days. 70-hour weeks. Still no security. It is a far cry from what Osualale Favour expected after coming to Canada to further her education. Unfortunately for her—and countless other food service employees—it is the harsh reality of a broken system.</p>
+        <p>The food service industry is notorious for its predatory employment practices. From bare minimum wages and grueling hours to a conspicuous preference for staff without other options, the industry is infamous for sacrificing its employees' well-being to optimize profit margins. This is no secret to anyone who has worked in food service.</p>
+        <p>These conditions take a toll on workers' mental health. Consequently, an alarming number of food service employees struggle with addiction and mental illness. Yet, many without firsthand experience blame the individuals rather than the system.</p>
+        <p>But should they?</p>
+        <p>Osualale Favour, currently a Compass Group employee, ran a thriving clothing business in her hometown of Lagos, Nigeria. The effort required would exhaust anyone. She drove daily for upwards of 12 hours to ensure each store was functioning properly. Favour also faced the constant risk of robbery that would have most Canadian business owners running for other careers.</p>
+        <p>However, when she immigrated to Canada to pursue an education in business, she hoped to leave those conditions behind. "It was too much," Favour said. "I thought there had to be something more than the anxiety I was dealing with every day. But here is not much better. For me, at least."</p>
+        <p>Like many other immigrants, Favour made sacrifices to pursue a better life. She arrived in Canada as a temporary foreign worker after careful consideration of the path to permanent residency. She was granted this permit because of Canada's rush to fill holes in the labour market caused by the COVID-19 pandemic.</p>
+        <p>As covered in Mostafa Henaway's <em>Essential Work, Disposable Workers,</em> the service industry and other affected sectors coined her and other temporary residents 'guardian angels.' Now that their status as 'essential' has waned, so too has their humanity, according to the government and the service industry.</p>
+        <p>Favour's plan seemed sound—work service jobs through school and apply for permanent residency after graduating. Unfortunately, that path depended on promises the government never intended to fulfil.</p>
+        <p>Contract positions for food service companies quickly devoured her time and energy. In return, she got nothing more than a minimum wage salary without health benefits. It is important to note that minimum wage does not refer to a livable wage. In Ontario, the province where Favour lives, the minimum wage is $17.20 per hour. According to a 2024 study by <em>CBC,</em> the livable wage in Ontario is between $19 and $25 per hour.</p>
+        <p>As such, Favour can hardly afford food, let alone attend a post-secondary institution. That is not exactly the reward you would expect a guardian angel to receive. But is this not the government's fault rather than the food service sector? It is… if you ignore how the sector has abused the system.</p>
+        <p>"They were even open about it," said <em>Tooth and Nail</em> line cook Lambert Nshimiyimana about his previous employers. "About how they would pick out names that were probably immigrants. The owners saw it as good business."</p>
+        <p>COVID-19 marked a major shift in the food service industry's employment prospects. Many Canadians who had worked in the sector for years reevaluated their goals. Most acquired skills and pursued less strenuous, higher paying professions, realizing just how bad the conditions are for food service workers.</p>
+        <p>Subsequently, holes in the labour market gave owners two options: make the profession feasible as a living by improving conditions and raising wages, or find people disadvantaged enough to accept poor conditions. Coincidentally, the government's rush for immigrant aid made the solution far too obvious.</p>
+        <p>Unfortunately, insufficient wages and long hours are just a fraction of the abuses immigrant workers with uncertain citizenship status face. Temporary residents are often forced to work under the table, and unregistered labour allows employers to bypass regulations such as minimum wages, mandatory breaks, and labour duration limits.</p>
+        <p>While many industries exploit undocumented labour, food service is uniquely grueling. In fact, it is a misconception that people with addictions and mental illnesses flock to restaurants. Research indicates that these struggles are a <em>result of</em> working in food service. A 2023 study by Mark Homes et al. cites financial insecurity, inconsistent work environments, and excessive hours as factors that ensure drugs are necessary to survive in the restaurant industry. While this study focused on high-end restaurants, there are clear parallels to other forms of food service.</p>
+        <p class="caption">Courtesy of Xavier Espinoza.</p>
+        <p>"It's sure as hell why I smoke two of these a day," said Nshimiyimana, patting the pack of cigarettes in his shirt pocket.</p>
+        <p>Now imagine, you must coordinate with up to a dozen other people for hours on end. The product must be delivered perfectly and in a timely manner on command. Make a mistake and all your coworkers will suffer. It is a level of stress far beyond many higher paying careers. <em>That</em> is the life that awaits many of Canada's 'guardian angels.'</p>
+        <p>While the industry's abuse of immigrants is appalling on its surface, the societal impact is even more insidious. It takes little more than an examination of the trends and data already mentioned to foresee the consequences.</p>
+        <p>According to a 2024 <em>abacus data</em> conducted by David Coletto and Eddie Sheppard, most Canadians believe immigrants are a detriment to the country. However, Canada has used immigrant labour to revive a dying industry. Minority populations comprise the majority of food service employees. These minorities stand out in an industry known for its unique stressors and tendency to drive its workers to substance abuse. As such, public misconceptions about immigrant populations will only continue to rise.</p>
+        <p>It is a bleak outlook for countless people and an impossibly complex issue. However, there should be one key takeaway, according to Osualale Favour: "Think for a minute before you get angry about your burger taking too long."</p>
+      </div>
+    </article>
+    <div class="rule"></div>
+
+    <!-- MINISTERIAL BRIEF -->
+    <article class="piece reveal" id="brief">
+      <header>
+        <div class="eyebrow">Ministerial Brief</div>
+        <h2>Memorandum to the Minister of Finance</h2>
+        <div class="standfirst">Honourable Chrystia Freeland</div>
+        <div class="byline">Subtract Trudeau · make housing affordable for youth · improve communication; survive</div>
+      </header>
+      <div class="body">
+        <h4>Part 1 — High-level account of situation</h4>
+        <ul>
+          <li>Justin Trudeau is an albatross for Liberal polling results.</li>
+          <li>Housing is inaccessible for Canada's youth.</li>
+          <li>Insufficient communication concerning policies is neutering Liberal party advantages.</li>
+        </ul>
+        <h4>Part 2 — Context of the situation</h4>
+        <p>Liberal polling results are plummeting, and Canadians want change. Justin Trudeau is the main reason many voters refuse to support the Liberal party. Further, the inaccessibility of housing for Canada's youth has ruined the Liberal party's hold on that demographic. Finally, voters are misinformed about carbon pricing and inflation, harming Liberal polling results in areas that should be strengths.</p>
+        <h4>Part 3 — Considerations concerning the issue</h4>
+        <h3>Trudeau's reputation is irreparable</h3>
+        <p>Justin Trudeau must go. He is dragging down the Liberal party's approval rating, with the fifth lowest approval rating of any prime minister in Canadian history. Every other prime minister in the bottom 10 lost the next election.</p>
+        <p>Polls indicate a removal of Trudeau as the head of the party would bring in considerable support. One-in-three voters currently opposed to the Liberal party claimed they could be swayed to support Liberal if a change of leadership was made. 43% of those who voted Liberal in 2021 but have withdrawn their support would re-consider if Trudeau stepped down. Finally, 41% of NDP voters would consider backing a Liberal party under new leadership.</p>
+        <p>Canadians' readiness to support a new Liberal leader makes it clear the Conservative party's lead is not insurmountable.</p>
+        <h3>Poilievre is merely a lesser evil</h3>
+        <p>The conservative party is trending towards a majority victory, according to polls. However, only 40% of Canadians believe Poilievre is fit to be the next prime minister. The other 40% against Trudeau simply want a change of leadership.</p>
+        <p>With the potential for a significant increase in support for the Liberal party if Trudeau were removed, it is possible the conservative support could crumble under the weight of Poilievre's polarising views.</p>
+        <p>A Trudeau-less Liberal party with the support of the NDP would be primed to take advantage of the Conservatives' weakness. With that in mind, there are two major areas of optimization in their approach that could further boost their election hopes.</p>
+        <h3>Communication with voters must improve</h3>
+        <p>Liberal messaging concerning carbon pricing has proven to be insufficient and confusing. Most Canadians polled were unaware of the carbon rebate. Only 50% of those aware of the rebate understood it was a result of carbon pricing.</p>
+        <p>Of those informed, a plurality of 41% do not believe the rebate is fair compensation for their increased spending. Another plurality, 43% of voters, doubt carbon pricing will significantly reduce Canada's emissions.</p>
+        <p>These views are contributing greatly to Canadians' dislike of Liberal policy. In fact, 10% of past Liberal voters cite the carbon tax as their reason for withdrawing support.</p>
+        <p>Further, 47% of voters blame carbon pricing for inflation, which is indicative of further fault in Liberal communications.</p>
+        <p>Inflation has been on a consistent <em>decline</em> since June 2022, and as of September 2024, hit Bank of Canada's lofty goal of dropping inflation below 2%. However, polls show 69% of Canadians believe inflation will continue to rise.</p>
+        <p>Ultimately, the clear link between household debt and perceived inflation is telling.</p>
+        <h3>Anger over inflation is primarily due to the housing crisis</h3>
+        <p>The inaccessibility of affordable housing is causing Canadians to panic, even those who own homes. 74% of Canadians polled claim that their household debt is harming their financial security.</p>
+        <p>Most pressing is the effect the housing crisis has had on the youth. 74% of first-time home buyers believe housing will get more inaccessible in 2024 and beyond. A plurality of those polled (37%) have given up hope of ever owning a home.</p>
+        <p>Such a bleak outlook under Liberal government has caused Canada's youth to reconsider their support of the party. This could ruin the election hopes of a party that has historically depended on the youth's support to counteract the Conservative party's stranglehold on demographics aged 60 and older.</p>
+        <h3>Youth support has declined dramatically</h3>
+        <p>Youth voting (ages 18 to 29) hit historic lows in 2008, but it rebounded massively to record-breaking highs in the 2015 election. The Liberal party's majority victory can, in part, be attributed to the high turnout of a demographic with which they have historically held the popular vote. Some polls claim the Liberal party won the youth vote by as many as 20 points.</p>
+        <p>Since 2015, however, youth support of the Liberal party has declined drastically. In 2021, the youth vote was nearly split between Liberal and Conservative (31% Liberal vs. 27% Conservative), contributing to a minority Liberal government.</p>
+        <p>2024 polls indicate the Conservative party has taken a massive lead in youth support, 36% of voters aged 18 to 29 compared to just 21% supporting the Liberal party. Without support of the younger voting demographics, the Liberal party stands no chance in the upcoming election.</p>
+        <h4>Part 4 — Recommendation</h4>
+        <p>Drastic change is necessary for the Liberal party to compete in the next election. However, polling data indicates it is possible, and efforts must be made to avoid a repeat of the Conservative party's disastrous 1993 election when they were left with only 2 seats.</p>
+        <p>First, Justin Trudeau must be forced to step down by means of caucus revolt. Polls indicate that Mark Carney would be the most popular option to succeed Trudeau.</p>
+        <p>Next, a renewal of the confidence and supply agreement with the NDP must be secured.</p>
+        <p>Carbon pricing messaging must be streamlined to where the average Canadian knows the rebate benefits both them and the environment. The steady decline in inflation must also be advertised to reverse Canadians' misconceptions.</p>
+        <p>Finally, policies promoting youth's prospects at home ownership must be implemented.</p>
+        <p class="sig">Submitted by Adam Dickson</p>
+        <p class="role">Senior Policy Advisor · Dpt. of Finance</p>
+      </div>
+    </article>
+    <div class="rule"></div>
+
+    <!-- BUSINESS PROPOSAL -->
+    <article class="piece reveal" id="proposal">
+      <header>
+        <div class="eyebrow">Business Proposal</div>
+        <h2>Intertwined</h2>
+        <div class="standfirst">A literary magazine &amp; writing service</div>
+      </header>
+      <div class="body">
+        <h4>Executive Summary</h4>
+        <p class="lead">Intertwined is a literary magazine and writing service dedicated to supporting and promoting local creative writers, artists, and small businesses by blending literature with visual arts. By blending art with literature, we aim to foster meaningful connections between writers and artists, while organically widening the reach of both mediums.</p>
+        <p>Our business model will be based primarily on partnerships with galleries, giving artists the opportunity to commission written works that complement their visual or auditory art. Further, individual artists will also be able to commission companion pieces, allowing them to promote their name in the space. To maximize our partnerships, we will publish bi-annual magazine issues, comprising short stories and poetry connected to real artistic projects featured in local art exhibitions. These partnerships will also allow us to grow our budget and maximize the pay we are able to offer our writers.</p>
+        <p>Intertwined will also offer copywriting and editing services, which in tandem with its magazine, will offer a diverse array of services to Ottawa-based writers, artists, and businesses. Additionally, we will host bi-annual poetry competitions with a small entry fee to further engage the literary community.</p>
+        <p>Our project's unique offerings promise a service that will meet the marketing needs of a business while staying true to the artistic roots of its targeted markets. As such, Intertwined's versatility will differentiate itself from expected competitors like marketing agencies, established publications, and freelance writers.</p>
+        <p>The requested $5,000 in seed funding will be allocated towards a branding package, website, marketing efforts, publication expenses, and outreach initiatives.</p>
+        <p>With these investments in place, we aim to secure partnerships with three local galleries and 10 established authors within the first six months. In doing so, it is our goal to foster a readership of over 500 subscribers by the end of our first year in business.</p>
+        <p>Ultimately, your investment will be used to establish a strong foundation for an innovative fusion of literature and art in Ottawa that could revolutionize the way we approach creativity.</p>
+        <h3>Mission Statement</h3>
+        <p>We aim to create a literary magazine focused on complementing and promoting Ottawa's existing arts infrastructure. By offering local artists copywriting services, exhibitions unique marketing strategies, and aspiring writers opportunities to create short stories tailored to individual artistic pieces, we will fill a gap in communication surrounding these projects. A regular poetry contest will also allow more creative writers a platform to display their work. We value creativity, authenticity, and fresh perspectives above all else and plan to promote these values through our work.</p>
+        <h3>Vision Statement</h3>
+        <p>It is our belief that expression of the human spirit is at the core of all forms of art. By unifying Ottawa's diverse arts sector, we aspire to foster an environment where different disciplines can grow together by collaborating. Whether it's a mind-bending painting accompanied by a surreal short story, or an orchestra accompanying a spoken word poem, we see a space where the arts can be revolutionized from the humble beginnings of a literary magazine. Viewers of a painting may be so absorbed by a painting that they may jump to read a story that allows them to delve further into that world. Listeners of a spoken word poem may yearn to be immersed in the speaker's feelings. Everyone experiences art differently and our literary, art fusion aims to maximize the reach of individual works of creativity.</p>
+        <h3>Service Offerings</h3>
+        <ul>
+          <li>Copywriting and editing for: artists in need of a small blurb for their piece; proposals, cover letters, and any other form of written communication; companion stories and poems for art pieces.</li>
+          <li>Marketing between our literary magazine and partnered exhibits.</li>
+          <li>Companion short stories and poems for art pieces — featured in each issue of the magazine to promote the artist.</li>
+          <li>Contract positions for local writers.</li>
+          <li>A bi-annual poetry contest with a small fee for entry.</li>
+        </ul>
+        <h3>Market Segmentation</h3>
+        <p>Three groups will comprise most of our literary magazine's market. The first will be individual artists from disciplines that don't require a prerequisite knowledge of writing. Our copywriting/editing services will appeal to these individuals.</p>
+        <p>Second, event planners and gallery managers will be our primary partners for collaborative marketing, with our publication offering their exhibits exposure.</p>
+        <p>Further, our companion short stories and poetry contest will give local creative writers an opportunity for exposure, while also bringing in commissions from their work.</p>
+        <p>As a long-term goal, we aim to become a staple in Ottawa's cultural zeitgeist by partnering with the National Gallery of Canada and Winterlude. We want our publication to become the go-to source of information for locals and tourists to find the city's best arts and performances.</p>
+        <h3>Competitive Analysis</h3>
+        <p>Our main competitors will be marketing agencies, established literary magazines, and freelance writers.</p>
+        <p>Eccentric agency is an Ottawa-based example of a marketing agency that may be a competitor to our collaborative marketing service. Eccentric's main draw is that it is a cheap alternative for businesses looking to outsource their marketing rather than hire a marketing team. They offer a personalized marketing campaign for a single full-time salary, which involves a project manager who works with the company to create a budget, plan, and materials. Intertwined will distinguish itself by appealing to the intangible desires of creatively focused businesses like galleries. If the cost of collaborative marketing with Intertwined is competitive, the bonus of professionally written stories and poetry will help sway the buyer in our favor. Further, our specialization in the arts industry will offer our clients a personalized plan beyond what can be accomplished in a series of introductory meetings.</p>
+        <p>Established literary magazines will also pose competition to our literary magazine. A notable competitor would be <em>The Fiddlehead,</em> which is a renowned and well-established publication that many think of when first considering Canadian magazines. Founded in 1945, <em>The Fiddlehead</em> has plenty of tenure on its side and also publishes quarterly. However, Intertwined will have the unique draw of its ties to tangible art and its focus on Ottawa-based artists and writers, which should prove a noticeable advantage now that <em>The Fiddlehead</em> accepts international submissions.</p>
+        <p>Another competitor for this space would be flo., which is an Ottawa/Gatineau based literary magazine, looking for local authors. They publish semi-annually and focus on short stories depicting the unique perspectives of those living in a liminal location like Ottawa. Intertwined will differentiate itself by representing a wider range of stories and will publish more frequently, with quarterly issues.</p>
+        <p>Finally, freelance writers for business in the copywriting, editing, and proposal writing space. As with any other that involves freelancers, it will be difficult to compete with the flexibility and versatility offered by individual contract work. However, Intertwined's direct collaboration with artists will allow the publication to offer unique insights and specialized copy for those seeking its writing services.</p>
+        <h3>Business Goals</h3>
+        <ol>
+          <li>Establish a brand presence by developing a website, logo, and marketing materials within the first month. Aim to increase our first month's website traffic by 300% within the first three months.</li>
+          <li>Secure partnerships with three local galleries and ten local writers within six months of launch through personalized outreach, including emails, letters, and proposals.</li>
+          <li>Grow readership to 500 subscribers within the first year through marketing events, collaboration with writers, and a launch event.</li>
+        </ol>
+        <h3>Timeline</h3>
+        <ul>
+          <li>Month 1–3: Developing brand and launching website.</li>
+          <li>Month 3–6: Secure partnerships with local artists and galleries.</li>
+          <li>Month 6–12: Launch first event and secure 100 subscribers.</li>
+        </ul>
+        <h3>Qualifications</h3>
+        <h4>Adam Dickson</h4>
+        <p>Adam has a diploma in Professional Writing from Algonquin College as well as over seven years of experience in various writing, editing, and publishing sectors. Most prominent of his credits is his novel, <em>The Embers of Tomorrow,</em> published by Penguin Random House Canada. To prepare for this project, he has spent the past three years gaining experience as an event manager for a local writing group, hosting dozens of meetings and launches.</p>
+        <h4>Rana Aldaw</h4>
+        <p>Rana also has a diploma in Professional Writing from Algonquin College and over seven years of experience as a writer, editor, and publisher. Her poetry collection <em>The Biology of Grief</em> is a New York Times bestseller, and her debut novel, <em>A Devil's Descent,</em> will hit the shelves in September of this year. From a business standpoint, Rana has five years of experience as an event planner for both literary groups and visual productions.</p>
+        <ul>
+          <li>Degree in Professional Writing from Algonquin College.</li>
+          <li>7+ years of experience in writing, editing, and publishing.</li>
+          <li>3+ years of experience as event managers for writing workshops and literary events.</li>
+        </ul>
+        <h3>Impact</h3>
+        <p>Intertwined will serve as a creative space for writers and artists to come together and share their creations, fostering a meaningful literary and arts community in Ottawa. By providing a platform that combines storytelling with visual arts, we aim to promote collaboration, spark creativity and create opportunities for local talent to thrive. Through marketing and social events, we will offer spaces for the voices of emerging writers and artists.</p>
+        <p>Our goal with Intertwined is to elevate local talent and contribute to the city's cultural landscape, enriching Ottawa's creative identity and making literature and art more accessible as professions.</p>
+        <h3>Budget</h3>
+        <ul>
+          <li>Branding package &amp; marketing materials: $1,000</li>
+          <li>Publishing and distribution of first magazine issue: $3,000</li>
+          <li>Funds for physical marketing materials: $200</li>
+          <li>Prize for poetry contest: $400</li>
+          <li>Miscellaneous necessities (i.e., networking lunches, technology): $400</li>
+        </ul>
+      </div>
+    </article>
+    <div class="rule"></div>
+
+    <!-- VIDEO SCRIPT -->
+    <article class="piece reveal" id="script">
+      <header>
+        <div class="eyebrow">Instructional Video Script</div>
+        <h2>How to Access Your SIN Number</h2>
+      </header>
+      <div class="body script">
+        <div class="narrator-tag">Narrator</div>
+        <div class="line"><p>Hello, and welcome to your step-by-step guide to register for a Social Insurance Number, which will be referred to throughout this video as your SIN. If you are a Canadian citizen, permanent resident, or temporary resident and have yet to access your SIN, you've found the right video.</p></div>
+        <div class="line"><p>A SIN is an essential component for a successful life in Canada. It is required to work, as well as access government programs and benefits. It is also needed to access your Canada's Revenue Agency or CRA account and monitor your taxes, credits, and returns. A SIN is an invaluable resource for maximizing your financial security.</p></div>
+        <div class="line"><p>The process for accessing your SIN begins on the Government of Canada web page titled "Overview." Here you will be informed of the framework behind SINs, and the importance of protecting your SIN from use by anyone but yourself.</p></div>
+        <div class="line"><p>To proceed, click the sidebar link titled "Who needs a SIN" located on the right side of the page.</p></div>
+        <div class="line"><p>You will be directed to a page featuring more in-depth information about who is eligible for a SIN.</p></div>
+        <div class="line"><p>Essentially, if you are a Canadian resident of any kind over the age of 12, you are eligible and can proceed. Click the sidebar link titled "Apply, update or obtain a SIN confirmation located on the right side of the page."</p></div>
+        <div class="line"><p>In this section, you can find information specific to your circumstance. Covered first are the steps required to view your SIN on your My Service Canada Account if you already have an active SIN. Should you need help accessing your My Service Canada Account, we will link a step-by-step guide to doing so in the description of this video. If you would prefer not to access your SIN via your My Service Canada Account, your SIN can also be found on your income tax return, tax slips, record of employment, or RRSP contribution document if you have any of these resources available.</p></div>
+        <div class="line"><p>If you do not have a SIN, you can apply for one either online or in-person. An online application is available through your My Service Canada Account. In-person applications are available at any Service Canada Centre location or by mail. A link to help you find your nearest Service Canada Centre can be found in the description of this video. Mail should be directed to the Social Insurance Registration Office located in Bathurst, NB. Mailing details will also be included in this video's description.</p></div>
+        <div class="line"><p>It is important to note that there is no fee to apply for a SIN.</p></div>
+        <div class="line"><p>A SIN application is necessary for any Canadian looking to request a SIN for the first time, confirm an existing SIN, correct an error on their SIN record, or update the personal information attached to their SIN.</p></div>
+        <div class="line"><p>If you decide to apply online, ensure you do so from a secure location such as a personal computer or device, or ensure your information is attended at all times and cleared from the public device's history after your application is complete.</p></div>
+        <div class="line"><p>Finally, you will find a list of personal circumstances. Please choose the option that best applies to your reason for applying, updating, or obtaining a SIN confirmation. Once you have chosen, click the white circle next to it to verify your selection. You will then be offered another set of unique personal circumstances. Once you have chosen the options that best fit your situation, you can proceed to the next section by clicking the link in the sidebar titled "Receiving and updating your SIN" located on the right side of the page.</p></div>
+        <div class="line"><p>In this section, you will be shown the personal information the Social Insurance Register stores on your behalf and attaches to your SIN. It is important that this information is accurately reported and up to date.</p></div>
+        <div class="line"><p>Next, you will encounter a series of dropdown menus featuring various situations applicants may face while waiting to receive their SIN or have it updated. If any of the six dropdown menus apply to your situation, it is recommended you click on each applicable circumstance and read the information revealed.</p></div>
+        <div class="line"><p>Once you have read through each applicable situation, you can proceed by clicking the sidebar link titled "Protecting your SIN" located on the page's right side.</p></div>
+        <div class="line"><p>As mentioned before, your SIN must be kept private. Under no circumstance should you offer it as a form of identification. The primary dangers of having your SIN compromised include identity theft and loss of government benefits, tax refunds or bank credits. If stolen, your SIN can be used to commit fraud, which could ruin your credit score and hinder the victim's future opportunities for loans.</p></div>
+        <div class="line"><p>Below, you will see a series of dropdown menus containing information about frequently asked questions. If any of these subsections apply to your situation, click the arrow to learn more.</p></div>
+        <div class="line"><p>When you are ready to continue, click the link located in the righthand sidebar titled "Required documents."</p></div>
+        <div class="line"><p>Here you will find specific examples of primary, secondary, and supporting documents. All chosen documents must be original copies.</p></div>
+        <div class="line"><p>Finally, if you need further assistance, or would prefer to verify your understanding by speaking to a representative at the Social Insurance Number Program, select the "Contact us" link located in the righthand side bar. A SIN is essential to ensuring all your needs are met, so it is recommended you start the process of acquiring your SIN as soon as possible.</p></div>
+      </div>
+    </article>
+    <div class="rule"></div>
+
+    <!-- BRAND ANALYSIS -->
+    <article class="piece reveal" id="brand">
+      <header>
+        <div class="eyebrow">Brand Analysis</div>
+        <h2>Brilliant</h2>
+      </header>
+      <div class="body">
+        <ol class="analysis">
+          <li>The voice of the company is confident and concise. Claims like "get smarter in 15 minutes a day," "Concepts that click," and "Finish every day smarter" convey certainty. These claims are all communicated within the space of one or two sentences, which indicates that the brand is willing to let the product speak for itself.</li>
+          <li>The brand's most prominent personality archetype is The Source. Claims that "All [their] courses are crafted by award-winning teachers and professionals from top institutions" and that their service "make[s] even complex ideas easy to grasp" effectively portray <em>Brilliant</em> up as a source of knowledge.</li>
+        </ol>
+        <p>However, the subtext of the copy conveys something deeper: wisdom. As a standalone concept, knowledge is narrow; one understands a fact or subject. Someone can know a great deal but struggle to teach it. True wisdom requires the ability to teach anyone and everyone, adjusting the lesson's approach based on the student(s). Therefore, <em>Brilliant's</em> claim to be "Designed for learners ages 13 to 113" — wisdom is integral to the service.</p>
+        <p>Through the branding's emphasis on wisdom, it fits another archetype — "The Pioneer." The copy claims "<em>Brilliant</em>'s interactive approach teaches you to think, not memorize." Not only can <em>Brilliant</em> teach learners of all ages, it does so in a way that's "More effective" and "More fun." Both examples point to innovation as key to its approach.</p>
+        <p>With both archetypes in mind, it is clear the branding is trying to portray an irreplicable competence, versatility, and innovativeness that is worth the service's cost.</p>
+        <ol class="analysis" start="3" style="counter-reset:an 2">
+          <li>The brand most neatly fits "The Quest" story archetype. Contrary to the "Rags to Riches" approach that many teaching services use, <em>Brilliant</em>'s branding communicates a more holistic, curiosity-based approach that befits The Quest archetype.</li>
+        </ol>
+        <p><em>Brilliant</em> aims to be a lifelong learning companion rather than a quick fix for academic shortcomings. The copy makes several mentions of its service being a "journey" as well as two mentions of said journey being "guided."</p>
+        <ol class="analysis" start="4" style="counter-reset:an 3">
+          <li>Branding is the use of language and visuals, or lack thereof, to achieve a desired perception from an audience. For a product or service, branding aims to cause people to <em>feel</em> the product or service rather than just know about it. Though branding is often attached to products, it can apply to anything.</li>
+        </ol>
+        <p>People, whether consciously or inadvertently, can be considered to have personal brands. The bus driver who smiles at every passenger has a different brand from the driver who ignores everyone. Both "brand" themselves in whatever way achieves their desired social perception. The friendly bus driver wants to convey an openness that invites conversation, whereas the cold driver wants to discourage it.</p>
+      </div>
+    </article>
+    <div class="rule"></div>
+
+    <!-- EDITORIAL LETTER -->
+    <article class="piece reveal" id="editorial">
+      <header>
+        <div class="eyebrow">Editorial Letter</div>
+        <h2>On <span style="font-style:italic">Pickles</span></h2>
+        <div class="byline">To Rana Aldaw</div>
+      </header>
+      <div class="body">
+        <p class="lead">Thank you for the opportunity to read <em>Pickles.</em> It's well written, with a fleshed out setting and cast of characters that had me captivated throughout. Further, the simplicity and clarity with which the story was told held an impressive amount of depth.</p>
+        <p>Pickles' voice stands out to me as the piece's clearest strength. His inner dialogue is consistently engaging and subtly characterizes his matter-of-fact, witty outlook on life. This sort of voice also fits the narrative's dark undertones nicely, having the fascinating effect of communicating Pickles' suffering to the reader even when Pickles himself doesn't acknowledge it. One aspect of Pickles' character with room for improvement is how there are some inconsistencies with his understanding of humans. In some instances, Pickles understands complex human concepts such as adoption and marriage, but in others is portrayed as having a more surface level grasp, such as when he labels Tor as merely a wild boy, rather than Daniel's and Emily's son. I believe a commitment in either direction would boost the story's sense of immersion.</p>
+        <p>In many other aspects, however, I found myself immersed. The setting was well-described—I particularly identified with Pickles' love of the sun—and had a cozy feel to it that effectively contrasted the darker themes. For such a short story, the main characters were remarkably deep. Pickles' perspective was used to great effect in detailing Daniel's and Emily's personalities without too much exposition. Notably, you do well to hint at Emily's domineering nature through Pickles. This foreshadows the possibility that Daniel feels just as trapped as Pickles and provides a possible motivation for his cheating. The one suggestion I have regarding characters has to do with Alma's relevance to the story. From my view, her role could be replaced by Daniel or Emily, with little effect on the overall narrative. If your aim was to convey the family's wealth, I think that's well portrayed by their having a chauffeur. Alma's presence doesn't drag the story's quality down, but if you are limited to a specific word count, her character could be cut.</p>
+        <p>The story's pacing was another strength. Its tone shifted from calm and peaceful to dark and tense gradually and seamlessly. Numerous contextual clues in exposition and Pickles' inner dialogue keep this transition feeling natural. Most prominent of these clues was Pickles' repetition of the phrase 'I love my family.' These were spaced perfectly. The confrontation between Daniel and Emily was the only area that I felt was a bit hurried. More specifically, when Daniel curses at Emily for insulting his manhood. The shift in Daniel's disposition from apologetic to malicious was a bit jarring. If the intention was for Daniel to reveal his true colors under pressure, it might be softened if some hints of this sort of behavior were included earlier in the story.</p>
+        <p>Aside from some minor tweaks that I suggested in the document, the dialogue was quite strong. It flowed naturally and stayed true to human conversation. You also used a couple of cool tricks that really livened up the dialogue. The first was minimal use of dialogue tags while remaining clear and coherent. The second was the clever and realistic inclusion of Pickles' parrot mimicry. This device heightened the tension in the story's climax and was quite funny.</p>
+        <p>Overall, <em>Pickles</em> is full of clever storytelling, engaging dialogue, and witty humor. This piece has plenty of potential in whatever you plan to do with it, and it's clear there's a lot of heart and creativity in your writing. I think the main areas for improvement lie in smoothing out minor inconsistencies, tightening up the cast of characters, and tweaking the climax.</p>
+        <p>It was a pleasure to read your work. Thanks for sharing!</p>
+        <p class="sig">Adam Dickson</p>
+      </div>
+    </article>
+    <div class="rule"></div>
+
+    <!-- REFERENCE -->
+    <article class="piece reveal" id="reference">
+      <header>
+        <div class="eyebrow">Letter of Reference</div>
+        <h2>What others say</h2>
+      </header>
+      <div class="reference">
+        <div class="from">RJ Partington · SCWG Community Partner<br>Richmond, ON · 17 April 2025</div>
+        <div class="body">
+          <p>Adam Dickson worked as an editor for the Stittsville Creative Writing Group, concentrating on novel length manuscripts ranging from anthologies to science-fiction and fantasy. He completed 7 projects over 186 hours in a combination of (primarily) editing, research, and other activities such as client meetings. His combined total for all projects is approximately 275,000 words. His overall rating is superb.</p>
+          <p>Adam is the rare combination of speed, accuracy, and personality which makes him a delight to work with. One of his clients has asked for a continued business relationship which may result in paid work. Adam is best suited for work where accuracy and timeliness are required.</p>
+          <p>On a personal note, Adam was my editor for my first murder mystery novel — <em>Sue and the Booh</em> — which will be out by December 2025. I found his comments and suggestions both insightful and tactfully worded. In reviewing the manuscript I could find no fault with his logic or recommendations. It is my sincere belief Adam Dickson would be an asset to your organization.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<footer>
+  <div class="big">Let's<br>work together.</div>
+  <div class="right">
+    Adam Dickson<br>
+    Ottawa, Canada<br>
+    <a href="https://www.linkedin.com/in/adam-dickson-a8a945198/" target="_blank" rel="noopener">linkedin.com/in/adam-dickson</a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+// hero entrance
+requestAnimationFrame(()=>document.getElementById('hero').classList.add('go'));
+
+// reading progress
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+},{passive:true});
+
+// reveal on scroll
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// active nav highlight
+const links=[...document.querySelectorAll('nav.index a')];
+const map=links.map(a=>({a,sec:document.querySelector(a.getAttribute('href'))}));
+const spy=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const m=map.find(o=>o.sec===e.target);
+      if(m)m.a.classList.add('active');
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px'});
+map.forEach(o=>{if(o.sec)spy.observe(o.sec);});
+</script>
+</body>
+</html>
